@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторина «Наурыз»</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ornament-top"></div>
+    <div class="ornament-bottom"></div>
+    
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div id="start-screen" class="screen active">
+            <div class="logo">
+                <div class="sun">☀️</div>
+                <h1>Наурыз</h1>
+                <p class="subtitle">Праздничная викторина</p>
+            </div>
+            <div class="decorations">
+                <span class="flower">🌷</span>
+                <span class="flower">🌸</span>
+                <span class="flower">🌺</span>
+            </div>
+            
+            <!-- Выбор режима -->
+            <div class="mode-selection">
+                <h3>🎮 Выберите режим игры</h3>
+                <div class="mode-cards" id="mode-cards"></div>
+            </div>
+            
+            <!-- Выбор количества игроков -->
+            <div class="players-selection">
+                <h3>👥 Количество игроков</h3>
+                <div class="player-buttons">
+                    <button class="player-btn" data-players="1">👤 1</button>
+                    <button class="player-btn" data-players="2">👥 2</button>
+                    <button class="player-btn" data-players="3">👨‍👩‍👧 3</button>
+                    <button class="player-btn" data-players="4">👨‍👩‍👧‍👦 4</button>
+                </div>
+            </div>
+            
+            <!-- Ввод имён игроков с фото -->
+            <div id="players-names" class="players-names hidden">
+                <h3>📸 Настройте игроков</h3>
+                <div id="name-inputs"></div>
+                <button id="confirm-players-btn" class="btn-primary">
+                    <span>Начать игру</span>
+                    <span>🚀</span>
+                </button>
+            </div>
+            
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <span class="icon">⏱️</span>
+                    <p>Таймер</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">⚡</span>
+                    <p>Блиц</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🏆</span>
+                    <p>Достижения</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📸</span>
+                    <p>Фото</p>
+                </div>
+            </div>
+            
+            <a href="cooking-only.html" class="cooking-mode-btn">
+                <span class="icon">🍳</span>
+                <span>Готовка Наурыз-коже</span>
+            </a>
+            
+            <div class="leaderboard-preview">
+                <h3>🏆 Лучшие игроки</h3>
+                <div id="leaderboard-list"></div>
+            </div>
+        </div>
+
+        <!-- Экран игры -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="score-board">
+                    <span class="label">Очки</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="combo-display" id="combo-display">
+                    <span class="combo-icon">🔥</span>
+                    <span id="combo-count">0</span>
+                </div>
+                <div class="timer-container">
+                    <div class="timer-bar">
+                        <div id="timer-fill" class="timer-fill"></div>
+                    </div>
+                    <span id="timer-text" class="timer-text">15</span>
+                </div>
+                <div class="question-counter">
+                    <span id="current-q">1</span> / <span id="total-q">15</span>
+                </div>
+            </div>
+            
+            <!-- Индикаторы игроков -->
+            <div id="players-indicator" class="players-indicator"></div>
+            
+            <div class="question-container">
+                <div id="blitz-badge" class="blitz-badge hidden">⚡ БЛИЦ ⚡</div>
+                <div id="category-badge" class="category-badge">Традиции</div>
+                <div id="difficulty-badge" class="difficulty-badge">Легко</div>
+                <h2 id="question-text" class="question-text"></h2>
+            </div>
+            
+            <div id="answers-container" class="answers-container"></div>
+            
+            <div class="power-ups">
+                <button id="fifty-fifty" class="power-up-btn" title="Убрать 2 неверных ответа">
+                    <span>50:50</span>
+                    <span class="count" id="fifty-count">1</span>
+                </button>
+                <button id="extra-time" class="power-up-btn" title="+10 секунд">
+                    <span>⏱️</span>
+                    <span class="count" id="time-count">1</span>
+                </button>
+                <button id="double-points" class="power-up-btn" title="Двойные очки x1">
+                    <span>x2</span>
+                    <span class="count" id="double-count">1</span>
+                </button>
+            </div>
+            
+            <!-- Индикатор достижений -->
+            <div id="achievements-popup" class="achievements-popup hidden"></div>
+        </div>
+
+        <!-- Экран мини-игры -->
+        <div id="minigame-screen" class="screen hidden">
+            <div class="minigame-header">
+                <h2 id="minigame-title">Мини-игра</h2>
+                <div class="minigame-timer">
+                    <span id="minigame-time">60</span> сек
+                </div>
+            </div>
+            <div id="minigame-container" class="minigame-container"></div>
+            <p id="minigame-instruction" class="minigame-instruction"></p>
+        </div>
+
+        <!-- Экран результатов -->
+        <div id="result-screen" class="screen hidden">
+            <div class="result-content">
+                <div id="result-emoji" class="result-emoji">🎉</div>
+                <h2 id="result-title" class="result-title"></h2>
+                
+                <!-- Результаты для нескольких игроков -->
+                <div id="multiplayer-results" class="multiplayer-results hidden"></div>
+                
+                <div class="final-score">
+                    <span class="label">Ваш счёт</span>
+                    <span id="final-score-value" class="score-value">0</span>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Правильных ответов</span>
+                        <span id="correct-count" class="stat-value">0/15</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Бонусных очков</span>
+                        <span id="bonus-points" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Макс. комбо</span>
+                        <span id="max-combo" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Звание</span>
+                        <span id="rank-name" class="stat-value rank"></span>
+                    </div>
+                </div>
+                
+                <!-- Открытые достижения -->
+                <div class="achievements-unlocked">
+                    <h3>🏅 Открытые достижения</h3>
+                    <div id="achievements-list" class="achievements-list"></div>
+                </div>
+                
+                <div id="secret-message" class="secret-message hidden">
+                    <p>🎁 Секретное сообщение для класса!</p>
+                </div>
+                <div class="result-buttons">
+                    <button id="save-score-btn" class="btn-secondary">
+                        <span>Сохранить результат</span>
+                        <span>💾</span>
+                    </button>
+                    <button id="restart-btn" class="btn-primary">
+                        <span>Играть снова</span>
+                        <span>🔄</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="confetti.js?v=2"></script>
+    <script src="questions.js?v=2"></script>
+    <script src="minigames.js?v=2"></script>
+    <script src="game.js?v=2"></script>
+</body>
+</html>

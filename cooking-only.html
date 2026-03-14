@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Готовка Наурыз-коже</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили для готовки */
+        .cooking-game-container {
+            background: url('images/cooking-bg.png') center/cover, var(--gradient-3);
+        }
+        .pot {
+            background: url('images/pot.png') center/contain no-repeat, 
+                        linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+        }
+        .shop-item[data-id="meat"] { background-image: url('images/meat.png'); }
+        .shop-item[data-id="milk"] { background-image: url('images/milk.png'); }
+        .shop-item[data-id="grain"] { background-image: url('images/grain.png'); }
+        .shop-item[data-id="salt"] { background-image: url('images/salt.png'); }
+        .shop-item[data-id="water"] { background-image: url('images/water.png'); }
+        .shop-item[data-id="herbs"] { background-image: url('images/herbs.png'); }
+        .shop-item[data-id="baursak"] { background-image: url('images/baursak.png'); }
+    </style>
+</head>
+<body>
+    <div class="ornament-top"></div>
+    <div class="ornament-bottom"></div>
+    
+    <div class="container">
+        <div class="cooking-game-container">
+            <div class="cooking-header">
+                <a href="index.html" class="back-btn">← Назад</a>
+                <h2>🍳 Готовка Наурыз-коже</h2>
+                <div class="cooking-timer">
+                    <span id="cooking-time">180</span> сек
+                </div>
+            </div>
+            <div id="cooking-container"></div>
+        </div>
+    </div>
+
+    <script src="cooking.js"></script>
+</body>
+</html>
